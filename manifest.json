@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "X 工具箱（自动流程 + 原图/视频下载）",
+  "version": "1.6.1",
+  "description": "X(Twitter)：一键「点赞 → 图片开原图 / 视频点下载」，并自动切回当前标签页；清理图片标签页标题里的随机乱码。",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://pbs.twimg.com/*"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "action": {
+    "default_title": "X 工具箱",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "commands": {
+    "run-flow": {
+      "suggested_key": {
+        "default": "Alt+Shift+X",
+        "mac": "Alt+Shift+X"
+      },
+      "description": "在 X 页面执行流程（点赞 → 图片开原图 / 视频点下载）"
+    },
+    "toggle-auto-return": {
+      "suggested_key": {
+        "default": "Alt+Shift+A",
+        "mac": "Alt+Shift+A"
+      },
+      "description": "开关「打开原图后自动回到本页」"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content-x.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://pbs.twimg.com/*"],
+      "js": ["content-img.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

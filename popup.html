@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      width: 272px;
+      margin: 0;
+      padding: 14px 14px 12px;
+      font: 13px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      color: #0f1419;
+      background: #fff;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f1419;
+    }
+    .row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+    .row input[type="checkbox"] { margin: 2px 0 0; cursor: pointer; }
+    .row .txt { font-size: 12px; }
+    .row .sub { display: block; color: #536471; font-size: 11px; margin-top: 2px; }
+    .field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 12px;
+    }
+    .field select {
+      margin-left: auto;
+      font-size: 12px;
+      padding: 3px 4px;
+      border: 1px solid #cfd9de;
+      border-radius: 6px;
+      background: #fff;
+      color: #0f1419;
+    }
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px;
+      border: none;
+      border-radius: 999px;
+      background: #1d9bf0;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1a8cd8; }
+    button.ghost {
+      background: #eff3f4;
+      color: #0f1419;
+      font-weight: 500;
+      font-size: 12px;
+      margin-top: 6px;
+      padding: 6px;
+    }
+    button.ghost:hover { background: #e1e8ed; }
+    #status {
+      margin-top: 8px;
+      min-height: 16px;
+      font-size: 11px;
+      color: #536471;
+      text-align: center;
+    }
+    .sect {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid #eff3f4;
+    }
+    .sect .title { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .keys { font-size: 11px; color: #536471; line-height: 1.5; }
+    .keys b {
+      display: inline-block;
+      padding: 1px 5px;
+      border: 1px solid #cfd9de;
+      border-radius: 5px;
+      background: #f7f9f9;
+      font-weight: 600;
+      color: #0f1419;
+    }
+    .hint {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid #eff3f4;
+      font-size: 11px;
+      color: #536471;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h1>X 工具箱</h1>
+
+  <label class="row">
+    <input type="checkbox" id="autoReturn">
+    <span class="txt">
+      打开原图后自动回到本页
+      <span class="sub">新标签页开原图时，焦点切回 X</span>
+    </span>
+  </label>
+
+  <label class="row">
+    <input type="checkbox" id="videoDownload">
+    <span class="txt">
+      视频：点赞后自动下载
+      <span class="sub">点动作栏最右那个下载图标（Media Harvest）</span>
+    </span>
+  </label>
+
+  <label class="row">
+    <input type="checkbox" id="armOnManual">
+    <span class="txt">
+      手动点 Original 也生效
+      <span class="sub">不点「执行」/快捷键时同样自动回跳</span>
+    </span>
+  </label>
+
+  <div class="field">
+    <span>回跳时机</span>
+    <select id="returnMode">
+      <option value="timed">等一会儿再回跳（推荐）</option>
+      <option value="immediate">打开后立刻回跳</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <span>等待时长</span>
+    <select id="returnDelay">
+      <option value="300">0.3 秒</option>
+      <option value="600">0.6 秒</option>
+      <option value="800">0.8 秒</option>
+      <option value="1000">1 秒</option>
+      <option value="1500">1.5 秒</option>
+      <option value="3000">3 秒</option>
+    </select>
+  </div>
+
+  <button id="run">在 X 页面执行流程</button>
+  <div id="status"></div>
+
+  <div class="sect">
+    <div class="title">快捷键</div>
+    <div class="keys" id="keys"></div>
+    <button class="ghost" id="openKeys">修改浏览器级快捷键</button>
+  </div>
+
+  <div class="hint">面板在 X 页面右上角，可拖动；设置会自动同步。<br>页面加载慢时，把回跳时机改成「等一会儿再回跳」更稳。</div>
+  <div class="hint" id="diag">最近一次动作：暂无</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
